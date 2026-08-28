@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlfonzoArt - Dibujos Personalizados</title>
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --whatsapp-color: #25d366;
+            --bg-color: #fdfdfd;
+            --bg-alt: #f4f4f9;
+            --text-color: #333333;
+            --font-main: 'Poppins', sans-serif;
+            --font-accent: 'Caveat', cursive;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-main); color: var(--text-color); background-color: var(--bg-color); line-height: 1.6; overflow-x: hidden; }
+
+        /* NAVEGACIÓN */
+        nav { background-color: rgba(253, 253, 253, 0.98); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; backdrop-filter: blur(5px); }
+        .logo-container { display: flex; align-items: center; font-family: var(--font-accent); font-size: 2rem; color: var(--primary-color); text-decoration: none; }
+        
+        /* ESTILO DEL LOGO */
+        .logo-img { width: 45px; height: 45px; object-fit: contain; margin-right: 10px; }
+
+        .nav-links { display: flex; list-style: none; align-items: center; }
+        .nav-links li { margin-left: 20px; }
+        .nav-links a { text-decoration: none; color: var(--primary-color); font-weight: 600; transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent-color); }
+        .menu-btn { display: none; cursor: pointer; font-size: 1.8rem; color: var(--primary-color); }
+
+        section { padding: 90px 5% 60px 5%; }
+        .section-title { font-family: var(--font-accent); font-size: 3rem; text-align: center; color: var(--primary-color); margin-bottom: 30px; }
+
+        #inicio { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background-image: linear-gradient(var(--bg-alt) 1px, transparent 1px), linear-gradient(90deg, var(--bg-alt) 1px, transparent 1px); background-size: 20px 20px; padding-top: 100px; }
+        #inicio h1 { font-family: var(--font-accent); font-size: 4.5rem; color: var(--primary-color); margin-bottom: 10px; line-height: 1; }
+        #inicio p { font-size: 1.2rem; color: #555; margin-bottom: 30px; }
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .btn { padding: 12px 25px; border: none; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary { background-color: var(--accent-color); color: white; box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4); }
+        .btn-primary:hover { background-color: #d35400; transform: translateY(-3px); }
+        .btn-outline { background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+        .btn-outline:hover { background-color: var(--primary-color); color: white; transform: translateY(-3px); }
+        .btn-whatsapp { background-color: var(--whatsapp-color); color: white; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+        .btn-whatsapp:hover { background-color: #1eb954; transform: translateY(-3px); }
+
+        #sobre-mi { background-color: var(--bg-alt); display: flex; align-items: center; justify-content: center; }
+        .sobre-mi-texto { max-width: 700px; text-align: center; }
+        .sobre-mi-texto h2 { font-family: var(--font-accent); font-size: 2.8rem; margin-bottom: 10px; color: var(--primary-color); }
+        .badge { display: inline-block; background-color: var(--primary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 20px; }
+
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .pricing-card { background: white; border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: var(--transition); border: 1px solid #eee; position: relative; }
+        .pricing-card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); border-color: var(--accent-color); }
+        .price-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 15px; color: var(--primary-color); }
+        .price-amount { font-size: 2.5rem; font-weight: 700; color: var(--accent-color); margin-bottom: 15px; font-family: var(--font-accent); }
+        .price-desc { color: #666; font-size: 0.95rem; }
+        .note { text-align: center; margin-top: 30px; font-size: 0.9rem; font-style: italic; color: #777; }
+
+        #contacto { background-color: var(--bg-alt); text-align: center; }
+        .contact-box { max-width: 600px; margin: 0 auto; background: white; padding: 40px 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .contact-box p { margin-bottom: 25px; color: #555; font-size: 1.1rem; }
+        .social-container { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto; }
+        .social-card { background: var(--bg-alt); padding: 15px 20px; border-radius: 10px; text-decoration: none; color: var(--primary-color); font-weight: 600; transition: var(--transition); border: 1px solid #eee; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .social-card:hover { transform: translateY(-3px); border-color: var(--accent-color); color: var(--accent-color); }
+        .social-card.whatsapp-main { background-color: var(--whatsapp-color); color: white; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); }
+        .social-card.whatsapp-main:hover { background-color: #1eb954; color: white; }
+
+        #backToTop { display: none; position: fixed; bottom: 25px; right: 25px; z-index: 99; border: none; outline: none; background-color: var(--primary-color); color: white; cursor: pointer; padding: 12px 16px; border-radius: 50%; font-size: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); transition: var(--transition); }
+        #backToTop:hover { background-color: var(--accent-color); }
+
+        footer { background-color: var(--primary-color); color: white; text-align: center; padding: 30px 0; font-size: 0.95rem; }
+        .footer-brand { font-family: var(--font-accent); font-size: 2rem; margin-bottom: 5px; }
+        .footer-socials { margin-top: 15px; }
+        .footer-socials a { color: white; margin: 0 12px; text-decoration: none; font-weight: 600; transition: var(--transition); }
+        .footer-socials a:hover { color: var(--accent-color); }
+
+        @media screen and (max-width: 768px) {
+            .nav-links { position: absolute; right: 0; top: 70px; background-color: white; display: flex; flex-direction: column; align-items: center; width: 100%; transform: translateX(100%); transition: transform 0.3s ease-in-out; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+            .nav-links.nav-active { transform: translateX(0); }
+            .nav-links li { margin: 15px 0; }
+            .menu-btn { display: block; }
+            #inicio h1 { font-size: 3.2rem; }
+            section { padding: 80px 5% 40px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio" class="logo-container">
+            <img src="https://i.postimg.cc/8CFNtVcF/logo.png" alt="Logo AlfonzoArt" class="logo-img"> AlfonzoArt
+        </a>
+        <div class="menu-btn" id="mobileMenuBtn">☰</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-mi">Sobre Mí</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio">
+        <h1>AlfonzoArt</h1>
+        <p>Dibujos personalizados hechos con creatividad</p>
+        <div class="btn-group">
+            <a href="#precios" class="btn btn-primary">Ver precios</a>
+            <a href="https://wa.me/584247147691" target="_blank" class="btn btn-whatsapp">💬 Chat en WhatsApp</a>
+            <a href="#sobre-mi" class="btn btn-outline">Conocer al artista</a>
+        </div>
+    </header>
+
+    <section id="sobre-mi">
+        <div class="sobre-mi-texto">
+            <span class="badge">Artista y Creador</span>
+            <h2>Alfonzo Perdomo</h2>
+            <p><strong>Edad: 15 años</strong></p>
+            <br>
+            <p>Soy el artista detrás de AlfonzoArt. Me apasiona crear dibujos personalizados, enfocándome en retratos, figuras humanas, personajes y obras detalladas a lápiz y color.</p>
+            <br>
+            <p>Realizo dibujos de diferentes estilos y diseños adaptados a lo que buscas.</p>
+        </div>
+    </section>
+
+    <section id="precios">
+        <h2 class="section-title">Precios</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3 class="price-title">Hoja Tamaño Carta</h3>
+                <div class="price-amount">$5 <span style="font-size: 1rem; color: #555;">USD</span></div>
+            </div>
+            <div class="pricing-card">
+                <h3 class="price-title">Hoja Tamaño Blog</h3>
+                <div class="price-amount">$15 <span style="font-size: 1rem; color: #555;">USD</span></div>
+            </div>
+            <div class="pricing-card">
+                <h3 class="price-title">Dibujo Personalizado</h3>
+                <div class="price-amount">$20 - $25 <span style="font-size: 1rem; color: #555;">USD</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="section-title">Contáctame</h2>
+        <div class="contact-box">
+            <div class="social-container">
+                <a href="https://wa.me/584247147691" target="_blank" class="social-card whatsapp-main">💬 Contactar por WhatsApp</a>
+                <a href="https://www.tiktok.com" target="_blank" class="social-card">🎵 TikTok: @AlfonzoArt</a>
+                <a href="https://www.instagram.com" target="_blank" class="social-card">📸 Instagram: @AlfonzoArt</a>
+            </div>
+        </div>
+    </section>
+
+    <button onclick="topFunction()" id="backToTop" title="Volver arriba">↑</button>
+
+    <footer>
+        <div class="footer-brand">AlfonzoArt</div>
+        <p>Alfonzo Perdomo — Dibujos Personalizados</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => { navLinks.classList.toggle('nav-active'); });
+        document.querySelectorAll('.nav-links a').forEach(link => { link.addEventListener('click', () => { navLinks.classList.remove('nav-active'); }); });
+        const mybutton = document.getElementById("backToTop");
+        window.onscroll = function() { if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) { mybutton.style.display = "block"; } else { mybutton.style.display = "none"; } };
+        function topFunction() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    </script>
+</body>
+</html>
